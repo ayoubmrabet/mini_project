@@ -1,0 +1,10 @@
+GEMINI.md
+GEMINI*
+.gemini*
+out/
+results/
+*.vec
+*.sca
+*.vci
+EnergyHarvest
+Makefile

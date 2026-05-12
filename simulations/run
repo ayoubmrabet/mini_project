@@ -1,0 +1,4 @@
+#!/bin/sh
+cd `dirname $0`
+../out/clang-release/EnergyHarvest -n .:../src:../../inet-4.6.0/src $*
+# for shared lib, use: opp_run -l ../out/clang-release/EnergyHarvest -n .:../src:../../inet-4.6.0/src $*

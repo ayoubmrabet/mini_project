@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<analysis version="2">
+    <inputs>
+        <input pattern="results/*.vec"/>
+        <input pattern="results/*.sca"/>
+    </inputs>
+    <charts>
+        <chart createdWith="OMNeT++ 6.3.0" icon="icons/full/obj/linechart.png" id="1001" name="Battery Level (%) - Sensor 12 (Winter)" resultTypes="vector" template="linechart_native" type="LINE">
+            <script><![CDATA[from omnetpp.scave import results, chart, utils
+
+props = chart.get_properties()
+utils.preconfigure_plot(props)
+
+# Filter for Winter experiment and specifically sensor[12]
+df = results.get_vectors("runattr:experiment =~ Winter AND module =~ *sensor[12]* AND name =~ residualEnergyCapacitySampled*")
+
+if not df.empty:
+    # 2000mAh at 3.7V = 26640 Joules
+    max_energy = 26640.0
+    
+    # Correctly update the data frame using indexing
+    for i in df.index:
+        df.at[i, 'vectime'] = df.at[i, 'vectime'] / 86400.0
+        df.at[i, 'vecvalue'] = (df.at[i, 'vecvalue'] / max_energy) * 100.0
+    
+    utils.plot_vectors(df, props)
+
+utils.postconfigure_plot(props)
+]]></script>
+            <property name="xaxis_title" value="Time (days)"/>
+            <property name="yaxis_title" value="Residual Energy (%)"/>
+            <property name="Plot.Title" value="Battery Level (%) - Winter Sensor 12"/>
+        </chart>
+
+        <chart createdWith="OMNeT++ 6.3.0" icon="icons/full/obj/linechart.png" id="1002" name="Adaptive Send Interval - Sensor 12 (Winter)" resultTypes="vector" template="linechart_native" type="LINE">
+            <script><![CDATA[from omnetpp.scave import results, chart, utils
+
+props = chart.get_properties()
+utils.preconfigure_plot(props)
+
+# Filter for Winter experiment and specifically sensor[12]
+df = results.get_vectors("runattr:experiment =~ Winter AND module =~ *sensor[12]* AND name =~ sendInterval*")
+
+if not df.empty:
+    for i in df.index:
+        # Convert seconds to Days
+        df.at[i, 'vectime'] = df.at[i, 'vectime'] / 86400.0
+    
+    utils.plot_vectors(df, props)
+
+utils.postconfigure_plot(props)
+]]></script>
+            <property name="xaxis_title" value="Time (days)"/>
+            <property name="yaxis_title" value="Interval (s)"/>
+            <property name="drawstyle" value="steps-post"/>
+            <property name="Plot.Title" value="Adaptive Send Interval - Winter Sensor 12"/>
+        </chart>
+    </charts>
+</analysis>
